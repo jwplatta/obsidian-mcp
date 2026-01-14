@@ -254,6 +254,34 @@ npm run build
 npx @modelcontextprotocol/inspector build/index.js
 ```
 
+### HTTP Transport (Streamable HTTP)
+
+Run the server over Streamable HTTP (keeps stdio as the default):
+
+```bash
+# Build first
+npm run build
+
+# Start HTTP transport
+node build/index.js --transport http --http-host 127.0.0.1 --http-port 27124 --http-path /mcp
+```
+
+This implementation follows the stateless Streamable HTTP pattern (POST only; GET/DELETE return 405).
+
+Environment variable equivalents:
+- `MCP_TRANSPORT=http`
+- `MCP_HTTP_HOST=127.0.0.1`
+- `MCP_HTTP_PORT=27124`
+- `MCP_HTTP_PATH=/mcp`
+- `MCP_HTTP_AUTH_TOKEN=your-secret`
+- `MCP_HTTP_ALLOWED_HOSTS=localhost:27124,127.0.0.1:27124`
+
+If `MCP_HTTP_AUTH_TOKEN` (or `--http-auth-token`) is set, requests must include
+`Authorization: Bearer <token>`.
+
+When DNS rebinding protection is enabled (default), include the tunnel hostname in
+`MCP_HTTP_ALLOWED_HOSTS` when exposing the server over the public internet.
+
 ## API Requirements
 
 This server requires:

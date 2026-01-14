@@ -21,10 +21,12 @@
   "description": "",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.16.0",
+    "express": "^5.0.1",
     "obsidian": "^1.8.7",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.1.0",
     "@types/supertest": "^6.0.3",
